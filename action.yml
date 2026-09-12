@@ -1,0 +1,25 @@
+name: 'envpreflight CI Gate'
+description: 'Pre-flight check your machine and CI runner before running builds or tests'
+author: 'Poorvith M P <poorvith007@proton.me>'
+
+inputs:
+  version:
+    description: 'envpreflight version to run'
+    required: false
+    default: '1.1'
+  skip:
+    description: 'Comma-separated check IDs or categories to skip'
+    required: false
+    default: 'ports,docker'
+  cwd:
+    description: 'Target directory to check'
+    required: false
+    default: '.'
+
+runs:
+  using: 'composite'
+  steps:
+    - name: Run envpreflight
+      shell: bash
+      run: |
+        npx @envpreflight/cli@${{ inputs.version }} --format github --skip ${{ inputs.skip }} --cwd "${{ inputs.cwd }}"
